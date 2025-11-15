@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Javascript Fetch API</title>
+</head>
+<style>
+    #main{
+        text-align: center;
+        background-color: grey;
+        font-weight: bold;
+        height: 100px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    ul{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        list-style: none;
+        
+    }
+
+    li{
+        width: 300px;
+        height: 380px;
+        border: 1px solid black;
+        border-radius: 5px;
+        box-shadow: 1px 1px 1px 1px lightgray;
+        text-align: center;
+    }
+
+    #btn{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+</style>
+<body>
+    <h1 id="main">Products - API</h1>
+    <ul id="list">
+
+    </ul>
+    <div id="btn">
+        <button id="nxtBtn">Next Products</button>
+    </div>
+    
+
+    <script>
+
+        let page =0;
+        let limit =15;
+
+        var loadProducts = () =>{
+        fetch(`https://dummyjson.com/products?limit=${limit}&skip=${page*limit}`)
+        .then(res => res.json())
+        .then(data => {
+            data.products.forEach(prod => {
+                
+                // element creation
+                var nli = document.createElement("li")
+                var png = document.createElement("img")
+                var tit = document.createElement("h2")
+                var cat = document.createElement("h2")
+                var prc = document.createElement("h3")
+
+                //products getting
+                png.src = prod.thumbnail
+
+                png.style.width= "200px"
+                ;
+                tit.innerText = prod.title
+
+                cat.innerText = "Category :"+prod.category
+                prc.innerText = "Price :"+prod.price+"/-"
+
+
+
+                //appending to the chidl - nli
+                nli.appendChild(png)
+                nli.appendChild(tit)
+                nli.appendChild(cat)
+                nli.appendChild(prc)
+
+                //appending to the parent -list
+                document.getElementById("list").appendChild(nli)
+            }
+        )
+        });
+
+    }
+
+    loadProducts();
+
+    document.getElementById("nxtBtn").addEventListener("click",()=>{
+        page++;
+        loadProducts();
+    })
+    </script>
+</body>
+</html>
